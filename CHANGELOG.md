@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Open the demo on Alder & Finch Millwork’s company records, with sample people, work locations and payroll preparation.
+- Explore sample earnings and accounting drafts, notices, claims and worker records in the demo. New installations start with an empty company register.
+
 ## 0.1.0
 
 - First public release of Envelope, with the payroll workspace, owner setup and portable records.
