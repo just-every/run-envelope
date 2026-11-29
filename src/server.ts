@@ -1,5 +1,6 @@
 import { withDemo } from './modules/demo/index.mjs'
 import { seedDemo } from './demo'
+import { payrollDemoBindings } from './demo/bindings'
 import { rejectedResponse } from './base/rejected-response'
 import start from '@tanstack/react-start/server-entry'
 import { Hono } from 'hono'
@@ -27,9 +28,10 @@ function noTransform(response: Response): Response {
 }
 
 export default withDemo<Bindings, ExportedHandler<Bindings>>({
-  async fetch(request, env, execution) {
-    const asset = await staticAssetResponse(request, env)
+  async fetch(request, original, execution) {
+    const asset = await staticAssetResponse(request, original)
     if (asset) return asset
+    const env = await payrollDemoBindings(original)
     const agent = await agentResponse(request, runtimeBindings(env), execution)
     if (agent) return rejectedResponse(request, agent)
     const auth = await authResponse(request, env)

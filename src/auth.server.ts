@@ -8,6 +8,7 @@ import { operatorMail } from './mail.server.mjs'
 import branding from './branding.json'
 import { payRunDocument } from './ui/page.server'
 import { Records } from './envelope/records'
+import { companyPath } from './envelope/pages'
 import { installationDataResponse } from './envelope/installation-data'
 import { identityAudit } from './envelope/identity-audit'
 
@@ -33,6 +34,7 @@ export interface Bindings {
  RER_MODELS_SERVICE?: string
  RER_MODELS_KEY?: string
  RER_DEMO?: string
+ RER_NATIVE_KEY?: string
  RER_BUSINESS_TRUST?: string
  RER_OWNER_CLAIM_ISSUER?: string
  RER_OWNER_CLAIM_INSTALLATION_ID?: string
@@ -69,11 +71,15 @@ async function handleAuthResponse(request: Request, original: Bindings): Promise
  }
  if (url.pathname === '/auth/owner-claim') {
   // Native demos provision a fresh signing key and installation for each visitor.
-  if (env.RER_DEMO === '1' && env.RER_OWNER_CLAIM_PUBLIC_KEYS) return createOwnerClaimHandler({
-   db: env.DB, authConfig: authConfig(env), clientIp: req => req.headers.get('CF-Connecting-IP') ?? '',
-   issuer: env.RER_OWNER_CLAIM_ISSUER ?? '', installationId: env.RER_OWNER_CLAIM_INSTALLATION_ID ?? '',
-   appOrigin: env.AUTH_ORIGIN, expectedEmail: env.OWNER_EMAIL, publicKeys: JSON.parse(env.RER_OWNER_CLAIM_PUBLIC_KEYS),
-  })(request)
+  if (env.RER_DEMO === '1' && env.RER_OWNER_CLAIM_PUBLIC_KEYS) {
+   const claimed = await createOwnerClaimHandler({
+    db: env.DB, authConfig: authConfig(env), clientIp: req => req.headers.get('CF-Connecting-IP') ?? '',
+    issuer: env.RER_OWNER_CLAIM_ISSUER ?? '', installationId: env.RER_OWNER_CLAIM_INSTALLATION_ID ?? '',
+    appOrigin: env.AUTH_ORIGIN, expectedEmail: env.OWNER_EMAIL, publicKeys: JSON.parse(env.RER_OWNER_CLAIM_PUBLIC_KEYS),
+   })(request)
+   if (claimed?.status === 303) claimed.headers.set('location', '/app?demo=company')
+   return claimed
+  }
   return createIdpOwnerClaimHandler({db:env.DB,authConfig:authConfig(env),clientIp:req=>req.headers.get('CF-Connecting-IP')??''})(request)
  }
  // The shared server-rendered sign-in page: plain forms that work before any script.
@@ -96,7 +102,12 @@ async function handleAuthResponse(request: Request, original: Bindings): Promise
  if (url.pathname === '/app') {
   const session = await operatorAuth(env).getSession(request)
   if (!session) return new Response(null, { status: 303, headers: { ...privateHeaders, location: '/signin' } })
-  return payRunDocument(session.operator, await new Records(env, session).companies())
+  const companies = await new Records(env, session).companies()
+  if (env.RER_DEMO === '1' && url.searchParams.get('demo') === 'company') {
+   if (companies.length !== 1) throw new Error('demo_sample_company_required')
+   return new Response(null, { status: 303, headers: { ...privateHeaders, location: companyPath(companies[0].id) } })
+  }
+  return payRunDocument(session.operator, companies)
  }
  return null
 }

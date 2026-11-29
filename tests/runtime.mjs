@@ -239,6 +239,9 @@ try {
   const home = await manual('/app', { headers: { cookie } })
   assert.equal(home.status, 200, await home.clone().text())
   assert.match(home.headers.get('content-type'), /^text\/html/)
+  const companyRegister = await manual('/api/envelope/companies', { headers: { cookie } })
+  assert.equal(companyRegister.status, 200)
+  assert.deepEqual(await companyRegister.json(), [], 'a newly installed company register is empty')
   console.log(
     'APP-HOME passed against emitted local Worker: the owner claims, finishes setup and opens the app home',
   )
