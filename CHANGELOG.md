@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 — 2026-12-02
+
+rer 0.2.175: setup finishes inside an agent sandbox that refuses ps
+
 ## 0.1.1
 
 - Open the demo on Alder & Finch Millwork’s company records, with sample people, work locations and payroll preparation.

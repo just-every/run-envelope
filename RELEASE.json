@@ -1,7 +1,7 @@
 {
-  "version": "0.1.1",
-  "publicReleaseNotes": "The Envelope demo opens on Alder & Finch Millwork, with sample people, locations, payroll preparation, accounting and casework. New installations start with an empty company register.",
-  "previousVersion": "0.1.0",
+  "version": "0.1.2",
+  "publicReleaseNotes": "rer 0.2.175: setup finishes inside an agent sandbox that refuses ps",
+  "previousVersion": "0.1.1",
   "migrations": [],
   "breaking": false,
   "agentUpdateInstructions": "Install the pinned dependencies and use the native rer commands. Keep the original payroll record encryption key for backup recovery. Review CONTRACT.md and ACCEPTANCE.md for implemented behavior before using payroll workflows."
