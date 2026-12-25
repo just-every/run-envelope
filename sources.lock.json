@@ -1214,7 +1214,7 @@
       "executable": false
     },
     "README.md": {
-      "sha256": "fd49f59dd17344b1f5f664d70b0da3f21eb54a62fd6af813bace4d2d7f5be7fc",
+      "sha256": "977970c49cefb260ab655f8d57a687569fe5fe4cd3eeee86b89c03863450f43b",
       "executable": false
     },
     "RELEASE.json": {
@@ -4214,11 +4214,11 @@
       "executable": false
     },
     "src/site/landing/hero.ts": {
-      "sha256": "045157fe5e7b88181c3b06e527ed7dca5ffa9b43a050f4ceb0775e85df3b621a",
+      "sha256": "486a39f3216b7c7c2615a54c21ef94603970b731873ec209382d65dd1af93f97",
       "executable": false
     },
     "src/site/landing/index.ts": {
-      "sha256": "a94956e8e3210cecdbce72ef21dfabd39ac43942998877ba2e96d75e78ee7493",
+      "sha256": "fc60de93e87b355c9e4e22905a460806b59242bdf8e0456611d53f68d765b3ef",
       "executable": false
     },
     "src/site/landing/kinds.ts": {
@@ -4290,7 +4290,7 @@
       "executable": false
     },
     "src/site/styles/hero.css": {
-      "sha256": "999a17258160792014c65a8bdf1b9474570cea0b720dcaa3577c0c74e50c8768",
+      "sha256": "1535440a057736135b721c3040dc176b15b8c7cabb988438c17688bbfa3f81be",
       "executable": false
     },
     "src/site/styles/proof.css": {

@@ -2,8 +2,6 @@
 
 Small-business payroll.
 
-100% free, open source alternative to Gusto, ADP RUN, Paychex Flex.
-
 Company-scoped payroll records, private text custody and explicit payroll grants
 are the first partial foundation. Calculation, payments and filings are not built.
 See [payroll records and access](docs/payroll-records.md) for the current doors and
@@ -12,6 +10,8 @@ the supported hourly input proposals, current authority checks and remaining gap
 [CONTRACT.md](CONTRACT.md) and [ACCEPTANCE.md](ACCEPTANCE.md) describe the
 remaining target and the Status table records proved and open behavior. The shared Lobby is at `/`; the Run
 site renders the root contract at `/contract`.
+
+100% free, open source alternative to Gusto, ADP RUN, Paychex Flex.
 
 ## Run locally
 

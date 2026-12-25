@@ -5,6 +5,7 @@ import { siteHeader, runButton, type SiteLinks } from '../shell/frame'
 import { dot, to, keep, done, plate } from './parts'
 
 export const headline = 'Everyone paid. Every tax filed.'
+export const description = 'In development: open source small-business payroll. Envelope cannot run a payroll, pay anyone or file a tax return yet.'
 export const subline = 'Envelope turns hours, tips and salaries into every paycheck, moves net pay and taxes on payday, and files every federal, state and local return, W-2 and 1099.'
 
 const art = plate('hero', [800, 1236, 1854, 2472], [1236, 576], '(min-width: 1700px) 1360px, (min-width: 760px) 80.5vw, 100vw',
@@ -23,7 +24,7 @@ export function hero(links: SiteLinks) {
   + `<h1 class="sr" id="hero-title">${headline}</h1><div class="hero-art">${art}</div>`
   + '<div class="hero-foot">'
   + `<ul class="hero-cards hero-cards--left" aria-label="Payday week on High Street">${left}</ul>`
-  + `<div class="hero-copy"><p class="hero-sub">${subline}</p>`
+  + `<div class="hero-copy"><p class="in-development"><strong>In development.</strong> Envelope cannot run a payroll, pay anyone or file a tax return yet.</p><p class="hero-sub">${subline}</p>`
   + '<p class="hero-alt">100% free, open source alternative to <strong>Gusto</strong>, <strong>ADP RUN</strong> and <strong>Paychex Flex</strong></p>'
   + `<div class="hero-actions">${runButton}<p class="hero-links"><a href="${links.demo}">Try the demo</a><a href="${links.docs}">Read the docs</a></p></div></div>`
   + `<ul class="hero-cards hero-cards--right" aria-label="More from payday week">${right}</ul>`

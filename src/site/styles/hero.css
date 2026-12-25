@@ -2,7 +2,7 @@
    corner cards either side of the copy, as hero G places them. The ground runs from the aqua token to white over the
    painting's full height (1024 of its 1236-wide crop), as the plate's own ground does, so the plate's edges vanish. */
 /* On a short desktop window the plate gives way so the headline and Run Envelope stay above the fold. */
-.hero { --fold: max(560px, (100vh - 400px) * 1236 / 576); --pw: min(78vw, 1236px, var(--fold)); background: linear-gradient(180deg, var(--aqua) 0, #fff calc(var(--pw) * 1024 / 1236)); padding-bottom: 72px; }
+.hero { --fold: max(560px, (100vh - 436px) * 1236 / 576); --pw: min(78vw, 1236px, var(--fold)); background: linear-gradient(180deg, var(--aqua) 0, #fff calc(var(--pw) * 1024 / 1236)); padding-bottom: 72px; }
 .hero-stage { display: flex; flex-direction: column; align-items: center; width: min(100% - 2 * var(--gutter), 1480px); margin-inline: auto; }
 .hero-top { margin-top: 2px; padding: 14px 26px; font-size: 17px; line-height: 1.4; text-align: center; border-radius: 14px; text-wrap: balance; }
 .hero-art { width: var(--pw); margin-top: -2px; }
@@ -15,6 +15,8 @@
 .hero-cards--right { grid-area: right; justify-items: end; }
 .hc { width: min(100%, 340px); padding: 17px 20px 18px; border-radius: 14px; font-size: 16px; line-height: 1.45; color: var(--ink); }
 .hero-copy { grid-area: copy; text-align: center; padding-top: 6px; }
+.in-development { margin-bottom: 12px; font-size: 17px; line-height: 1.4; color: #1b2840; text-wrap: balance; }
+.in-development strong { font-weight: 700; }
 .hero-sub { font-size: 22.5px; line-height: 1.38; color: #1b2840; text-wrap: balance; }
 .hero-alt { margin-top: 16px; font-size: 19px; color: #1b2840; text-wrap: balance; }
 .hero-alt strong { font-weight: 700; }
