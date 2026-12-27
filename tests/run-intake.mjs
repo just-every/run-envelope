@@ -1065,7 +1065,7 @@ export async function runIntakeCases({ origin, cookie, sql, settings, advanceClo
     await grid.locator('[name="version"]').fill('1')
     await grid.locator('[name="namespace"]').fill(namespace)
     for (let i = 0; i < 3; i++) {
-      await page.getByText('Manual row ' + (i + 1), { exact: true }).click()
+      await grid.getByText('Manual row ' + (i + 1), { exact: true }).click()
       for (const field of [
         'sourceId',
         'day',
@@ -1073,10 +1073,10 @@ export async function runIntakeCases({ origin, cookie, sql, settings, advanceClo
         'minutes',
         'evidence',
       ])
-        await page
+        await grid
           .locator(`[name="row${i}.${field}"]`)
           .fill(String(rows[i][field]))
-      await page.locator(`[name="row${i}.personId"]`).selectOption(people[i].id)
+      await grid.locator(`[name="row${i}.personId"]`).selectOption(people[i].id)
     }
     await page
       .getByRole('button', { name: 'Preview exact cell changes', exact: true })
@@ -1151,6 +1151,7 @@ export async function runIntakeCases({ origin, cookie, sql, settings, advanceClo
           (c) =>
             c.sourceId === rows[0].sourceId &&
             c.field === 'minutes' &&
+            c.address === 'F2' &&
             c.status === 'change' &&
             c.after === 481 + i
         )
@@ -1172,6 +1173,22 @@ export async function runIntakeCases({ origin, cookie, sql, settings, advanceClo
         await upload.locator('[name="namespace"]').fill(namespace)
         await page.getByText('Map spreadsheet columns', { exact: true }).click()
         await upload.locator('[name="map.minutes"]').fill('Worked minutes')
+        const pasted = upload.getByLabel('Or paste template CSV')
+        const invalid = [
+          customHeaders.join(','),
+          ...[[0, '48O'], [1, 60], [1, 60]].map(([index, minutes]) =>
+            headers.map(key => ({ sourceId: rows[index].sourceId, minutes })[key] ?? '').join(',')
+          ),
+        ].join('\n')
+        await pasted.fill(invalid)
+        await upload.getByRole('button', { name: 'Preview exact cell changes' }).click()
+        const refusal = await page.getByRole('alert').innerText()
+        assert.match(refusal, /F2.*48O/)
+        assert.match(refusal, /A4.*A3/)
+        assert.equal(await page.getByRole('button', { name: 'Apply these exact changes' }).count(), 0)
+        assert.equal(await pasted.inputValue(), invalid)
+        assert.equal(await upload.locator('[name="map.minutes"]').inputValue(), 'Worked minutes')
+        await pasted.clear()
         await upload
           .locator('[name="file"]')
           .setInputFiles({

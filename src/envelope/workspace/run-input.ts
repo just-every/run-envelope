@@ -21,10 +21,26 @@ export interface RunInput {
 const numeric = (v: unknown) => v === 0 || v === '0' ? 0 : integer(v)
 const blank = (v: unknown) => v === undefined || v === null || v === ''
 
+export function manualEarningsRows(input: Input) {
+  return [0, 1, 2].flatMap(index => {
+    const prefix = `row${index}.`
+    if (!input[prefix + 'rowId']) {
+      if (!blank(input[prefix + 'minutes']) || !blank(input[prefix + 'coveredMinutes']))
+        throw new PayrollError(`manual_row_${index + 1}_needs_an_id`)
+      return []
+    }
+    const row = Object.fromEntries(Object.entries(input)
+      .filter(([key]) => key.startsWith(prefix))
+      .map(([key, value]) => [key.slice(prefix.length), value]))
+    row.sourceRef = 'manual:' + row.rowId
+    return [row]
+  })
+}
+
 /** No worksheet row limit is passed to the reader: a bound refuses the whole file. */
 export function worksheetRows(bytes: Uint8Array, mapping: Record<string,string> = {}) {
   let book: XLSX.WorkBook
-  try { book = XLSX.read(bytes, {type:'array',cellDates:false,raw:true}) }
+  try { book = XLSX.read(bytes, {type:'array',cellDates:false,cellNF:true,raw:true}) }
   catch { throw new PayrollError('invalid_earnings_file') }
   if (book.SheetNames.length !== 1) throw new PayrollError('one_earnings_worksheet_required')
   const sheet = book.Sheets[book.SheetNames[0]]
@@ -32,12 +48,27 @@ export function worksheetRows(bytes: Uint8Array, mapping: Record<string,string> 
   if (range.e.r > 10000 || range.e.c > 100) throw new PayrollError('earnings_worksheet_too_large',413)
   if (Object.entries(sheet).some(([key,value]) => !key.startsWith('!') && value && typeof value === 'object' && 'f' in value)) throw new PayrollError('earnings_formulas_require_values')
   const rows = XLSX.utils.sheet_to_json<unknown[]>(sheet,{header:1,defval:'',blankrows:true,raw:true})
-  const header = (rows.shift() ?? []).map(String)
+  const first = rows.findIndex(row => row.some(cell => !blank(cell)))
+  const header = (rows[first] ?? []).map(String)
   if (new Set(header).size !== header.length) throw new PayrollError('duplicate_earnings_column')
   for (const key of Object.keys(mapping)) if (!fields.includes(key as typeof fields[number])) throw new PayrollError('unknown_earnings_mapping')
   const columns = fields.map(field => header.indexOf(mapping[field] ?? field))
   if (columns[0] < 0 || columns[1] < 0) throw new PayrollError('earnings_identity_columns_required')
-  return rows.map((row,index) => ({...Object.fromEntries(fields.map((field,i) => [field,columns[i]<0?'':row[columns[i]]])),sourceRow:index+2}))
+  for (const field of ['minutes','coveredMinutes'] as const) {
+    const column = columns[fields.indexOf(field)]
+    if (column < 0 && !Object.hasOwn(mapping,field)) continue
+    if (column < 0 || columns.filter(c => c === column).length !== 1)
+      throw new PayrollError('invalid_earnings_mapping')
+    // sheet_to_json turns worksheet errors into blanks. A blank correction
+    // means "keep", so inspect the actual quantity cell before merging.
+    for (let r = range.s.r + first + 1; r <= range.e.r; r++) {
+      const cell = sheet[XLSX.utils.encode_cell({ r, c: range.s.c + column })]
+      if (cell && (cell.t === 'e' || cell.t === 'b' ||
+        (cell.t === 'n' && cell.z && XLSX.SSF.is_date(cell.z))))
+        throw new PayrollError('invalid_work_minutes')
+    }
+  }
+  return rows.slice(first+1).map((row,index) => ({...Object.fromEntries(fields.map((field,i) => [field,columns[i]<0?'':row[columns[i]]])),sourceRow:range.s.r+first+index+2}))
     .filter(row => fields.some(field => !blank((row as Input)[field])))
 }
 export async function earningsMultipart(request: Request): Promise<Input> {
@@ -114,6 +145,7 @@ export class RunInputs {
       if (before && (before.personId !== after.personId || before.sourceRef !== after.sourceRef || before.code !== after.code)) throw new PayrollError('earnings_source_identity_changed',409)
       if (after.day < periodStart || after.day > periodEnd) throw new PayrollError('earning_outside_run_period')
       if (!before && (after.code === 'tip' && blank(merged.amountCents) || after.code === 'hours' && blank(merged.minutes))) throw new PayrollError('earning_amount_required')
+      if (!before && after.code === 'assessment' && blank(merged.coveredMinutes)) throw new PayrollError('invalid_work_minutes')
       if (['hours','assessment'].includes(after.code) && !after.state) throw new PayrollError('earning_state_required')
       if (after.code === 'tip' && !after.settlement) throw new PayrollError('ambiguous_tip_settlement')
       if (after.code !== 'tip' && after.settlement) throw new PayrollError('unexpected_tip_settlement')

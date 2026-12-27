@@ -67,12 +67,12 @@ import {
   weeklyFrequencyRefusalPage,
 } from './workspace/pages'
 import { Schedules } from './workspace/schedules'
-import { RunInputs, earningsMultipart, earningsTemplate } from './workspace/run-input'
+import { RunInputs, earningsMultipart, earningsTemplate, manualEarningsRows } from './workspace/run-input'
 import { PayItems } from './workspace/pay-items'
 import { PayPolicies } from './workspace/pay-policies'
 import { RunApprovals, type ApprovalPolicy } from './workspace/run-approvals'
 import { Tips } from './workspace/tips'
-import { RunIntake, intakeTemplate, runInputMultipart, type RunInput } from './intake/run-input'
+import { IntakeGridError, RunIntake, intakeTemplate, runInputMultipart, type RunInput } from './intake/run-input'
 import { runIntakePage } from './intake/run-pages'
 import { TipIntake, tipTemplate } from './intake/tips'
 import { runReviewPage, releaseRefusalPage } from './workspace/run-approval-pages'
@@ -147,13 +147,7 @@ async function input(request: Request): Promise<Input> {
             })()
     }
     if (new URL(request.url).pathname.endsWith('/pay-settings/intake')) {
-      result.rows = [0,1,2].flatMap(index => {
-        const prefix=`row${index}.`
-        if (!result[prefix+'rowId']) return []
-        const row=Object.fromEntries(Object.entries(result).filter(([key])=>key.startsWith(prefix)).map(([key,value])=>[key.slice(prefix.length),value]))
-        row.sourceRef='manual:'+row.rowId
-        return [row]
-      })
+      result.rows = manualEarningsRows(result)
     }
     return result
   }
@@ -550,14 +544,35 @@ export async function payrollResponse(
           throw new PayrollError('owner_required', 403)
         if (tail[1] === 'intake' && (!post || tail.length > 2)) {
           const intake=new RunIntake(store), back=base+'/pay-settings/intake', intakeSession=session
-          const render=async(preview?:Awaited<ReturnType<RunIntake['preview']>>,review?:import('./workspace/store').Revision<RunInput>&{reviewToken:string})=>runIntakePage(intakeSession,companies,actor,await records.people(actor),await intake.rows(actor),preview,review)
+          const render = async (
+            preview?: Awaited<ReturnType<RunIntake['preview']>>,
+            review?: import('./workspace/store').Revision<RunInput> & {reviewToken: string},
+            issues?: IntakeGridError['issues'],
+          ) => runIntakePage(
+            intakeSession, companies, actor, await records.people(actor), await intake.rows(actor),
+            preview, review, preview || issues ? value : undefined, issues
+          )
           if(!post && tail.length===2)response=ui?await render():json(await intake.rows(actor))
           else if(!post && tail.length===3 && tail[2]==='template'){
             await store.authority(actor,'records:read',undefined,true)
             const format=url.searchParams.get('format') || 'csv'
             response=new Response(intakeTemplate(format),{headers:{...headers,'content-type':['application','octet-stream'].join('/'),'content-disposition':`attachment; filename="earnings-template.${format}"`}})
           } else if(post && tail.length===3 && tail[2]==='preview'){
-            const result=await intake.preview(actor,value);response=ui?await render(result):json(result)
+            try {
+              const result = await intake.preview(actor, value)
+              response = ui ? await render(result) : json(result)
+            } catch (error) {
+              if (!(error instanceof PayrollError)) throw error
+              let issues = error instanceof IntakeGridError ? error.issues : undefined
+              if (ui && !value.providerCapture && error.code === 'intake_version_conflict')
+                issues = [{ code: error.code, location: 'Current intake version',
+                  message: 'The draft version does not match. Check the latest saved entries below before updating the version and trying again.' }]
+              if (!issues) throw error
+              if (ui) {
+                const page = await render(undefined, undefined, issues)
+                response = new Response(page.body, { status: error.status, headers: page.headers })
+              } else response = json({ error: error.code, issues }, error.status)
+            }
           } else if(post && tail.length===3 && tail[2]==='apply'){
             const result=await intake.apply(actor,value);response=ui?redirect(back):json(result,201)
           } else if(!post && tail.length===4 && tail[3]==='review'){

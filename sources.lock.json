@@ -590,7 +590,7 @@
       "executable": false
     },
     "docs/payroll-intake.md": {
-      "sha256": "72bf33fb3347a6920c96bda8275dac415bd2346fcb482417e26502712a0e6996",
+      "sha256": "0727ee0f7a4fcb447e1d240c489245c7fd188d78e0c1fa31d2692709e8af5397",
       "executable": false
     },
     "docs/payroll-leave.md": {
@@ -650,7 +650,7 @@
       "executable": false
     },
     "docs/run-earnings-intake.md": {
-      "sha256": "e8a988a4bcf5ebec7f2c313ad93a3397f263ee0d7fa2b68f0cb309c6c68aba01",
+      "sha256": "484b7bf8cbacb50b34f752d368caed2bb1c63ee889c1a5d31dc9cd800e119ece",
       "executable": false
     },
     "docs/tip-intake.md": {
@@ -2446,7 +2446,7 @@
       "executable": false
     },
     "src/envelope/http.ts": {
-      "sha256": "be3abba4b74c7bb0b57ae8866e1dc1557f39b7d39720513f3a101d0e1a32d9a2",
+      "sha256": "477cd91b0bc96c44d9726ea284eadc8984186d31b34cce16c361491cc27c1fda",
       "executable": false
     },
     "src/envelope/human-proof.ts": {
@@ -2538,11 +2538,11 @@
       "executable": false
     },
     "src/envelope/intake/run-input.ts": {
-      "sha256": "75f69de542c9139d032d526c40c1452c5d3b1ce811d031786dd2d68d11677533",
+      "sha256": "3e739ddbeb2b4480671c9f919d80ee5d37dd7ad617bb3691aa416218744e1b76",
       "executable": false
     },
     "src/envelope/intake/run-pages.tsx": {
-      "sha256": "4453b9e22fe4f91383badc9b97190242773afa83b66f0a270e47b2520893be13",
+      "sha256": "332ec77b454900cea183addb77d85dada22d297235c78ab2c868b58ec74c7c37",
       "executable": false
     },
     "src/envelope/intake/sources.ts": {
@@ -2706,7 +2706,7 @@
       "executable": false
     },
     "src/envelope/workspace/pages.tsx": {
-      "sha256": "abbb87be2c3f1cbc1337ab3aaf073810ac4046c60df81a3a5c5d4d3838740424",
+      "sha256": "bd2a5bc0284c251b090027bc16bae1f44cac4d6933b3e3f5133dd6078c54449a",
       "executable": false
     },
     "src/envelope/workspace/pay-change-diff.ts": {
@@ -2754,7 +2754,7 @@
       "executable": false
     },
     "src/envelope/workspace/run-input.ts": {
-      "sha256": "d2aee9b16d8614443702cc1ecafc6d1bc6eb9ac16251dfef53798e7fe0fac8c6",
+      "sha256": "1d65e823689e16c59fbbe28b275179cc3ee3d070478ae9cffb51b5825ad60eee",
       "executable": false
     },
     "src/envelope/workspace/schedules.ts": {
@@ -4681,6 +4681,10 @@
       "sha256": "aa4c775a0154964effe338b47b7e6e57f0199dfe98a8759922abf89266fd5802",
       "executable": false
     },
+    "tests/intake-grid.test.mjs": {
+      "sha256": "cfd1aaedd6e2299b1dd257d3f7ec509449301e638d4ad3a3ff71f4228c924e5a",
+      "executable": false
+    },
     "tests/lanyard-exports.mjs": {
       "sha256": "8dd03a3d179c969e8233eedd588b199fa85d89e8ee7001642c587276851a55ee",
       "executable": false
@@ -4726,7 +4730,7 @@
       "executable": false
     },
     "tests/run-intake.mjs": {
-      "sha256": "d72b5ca53ccfae5002d53ba6268363999b53f37339358c907218ef09f3bc8cab",
+      "sha256": "77e0be6d9ba78a783cfcde6ffa7f927fc21c7496cda5a79e9ba98875ffdf6ef0",
       "executable": false
     },
     "tests/runtime.mjs": {

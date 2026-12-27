@@ -745,6 +745,11 @@ export function paySettingsPage(
         {revisions('run-input',result.intakes as unknown as import('./store').Revision[])}
       </Card>
       <Card title="Prepare hours and earnings">
+        <p>
+          <a href={base + '/intake'}>Enter run hours or upload a spreadsheet</a>
+          {' '}to preview cells and correct saved minutes using the <code>sourceId</code> template.
+        </p>
+        <p>For a reviewed group with <code>rowId</code> and <code>sourceRef</code> columns, use the templates below. Keep corrections in the same form as the original draft.</p>
         <p>Download a template, keep each source row ID stable, and enter the worker ID and work date. Blank cells preserve existing values; zero replaces a value. Tips require cash for already-held funds or paycheck for money still owed. Preparation shows exact changes for review before they enter the run.</p>
         <p>{['csv','xls','xlsx'].map(format => <a key={format} href={base+'/earnings-template/'+format}>Download {format.toUpperCase()} template{' · '}</a>)}</p>
         <form className="field" method="post" encType="multipart/form-data" action={base+'/intake'}>
@@ -790,7 +795,6 @@ export function paySettingsPage(
         </details>
       </Card>
       <Card title="Preview and retain earnings">
-        <p><a href={base+'/intake'}>Enter run hours or upload a spreadsheet</a></p>
         <form className="field" method="post" action={base + '/earnings-run'}>
           <Field name="id" label="Earnings draft ID" />
           <Field

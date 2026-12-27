@@ -1,6 +1,9 @@
 # Run hours and earnings
 
 Open **Payroll preparation**, then **Enter run hours or upload a spreadsheet**.
+Use the templates on that screen with a `sourceId` column. If the sheet has
+`rowId` and `sourceRef`, stay in the [group intake form](payroll-intake.md)
+where that draft started.
 Use the same run ID when retaining the resulting earnings preview. Preparation
 does not send money, calculate complete payroll taxes or establish payment.
 
@@ -11,7 +14,8 @@ correct more rows in the same run. CSV, XLS and XLSX templates are downloadable
 from that screen. Use the column mapping fields when an uploaded header differs
 from its template name. A workbook must contain one visible plain worksheet;
 formulas, cell links, macros and error cells are refused. Uploads are bounded to
-500 rows and 512,000 bytes.
+500 populated data rows and 512,000 bytes. Empty lines do not count or renumber
+later entries. The resulting draft also has a limit of 500 rows.
 
 Each row carries these fields:
 
@@ -30,12 +34,35 @@ Each row carries these fields:
 | `riskClass` | Required for each WA risk-class allocation. |
 | `job` | Reviewed job label retained on each source row and its exact diff; not an inferred accounting destination. Older templates may omit this optional column. |
 
+### Correct a week of minutes
+
+Use one file, pasted CSV or the manual rows per preview. Enter numeric minutes
+from 0 through 1440. For an hour and a half, enter `90`. A clock-formatted
+spreadsheet value stores a fraction of a day, so replace it with the actual
+minute count in a number-formatted cell. A new regular or assessment time row
+needs an explicit duration.
+
 Keep the source name unchanged across corrections and formats. A blank patch
 cell preserves the existing row value. Numeric zero replaces it with zero.
 Omitting a row preserves it; to remove its monetary or hour contribution, set
 that value explicitly to zero. A new row needs its worker, dates, code and
 evidence. Unknown workers, ambiguous tips and inconsistent workweeks are refused
 before a version is written. Resolve the worker mapping and resubmit.
+
+**Preview exact cell changes** shows the incoming cell and the original sheet
+row when known. Check the day and stable ID as well as the minutes. An omitted
+day and a blank correction are shown separately. For a repeated ID, compare
+both lines with the source and keep one verified entry. Envelope does not pick
+a winner. If a duration is unreadable, check the source before replacing it.
+No part of a refused upload is saved. Correct pasted cells in the form or
+select the corrected file again, then preview again.
+
+After an interruption, choose **Check saved entries or correct minutes** and
+expand **Check saved minutes** for the draft. Compare the run ID, version and
+source name. Choose one source row and enter replacement minutes to preview
+just that correction. The other rows stay in place. Older and manual entries
+may have no original sheet number. Use their stable IDs. An unsaved preview
+must be recreated from the source.
 
 Preview shows the affected row, worker, workweek, code and each cell's prior and
 proposed values, with create, change and unchanged states. Applying requires the

@@ -1,5 +1,9 @@
 # Native run earnings intake
 
+Use this form for sheets with `rowId` and `sourceRef`. For a `sourceId` sheet,
+open [Enter run hours or upload a spreadsheet](run-earnings-intake.md) instead.
+Keep corrections with the original draft.
+
 Hours and earnings can be prepared without a connected timekeeping provider from
 Pay settings. Download the published CSV, XLS or XLSX template, use a single
 worksheet, and upload it for exact source review. Preparation retains an encrypted
@@ -8,7 +12,8 @@ payment. Approve the exact source version, then retain a new earnings run with
 the same run ID and period. Any later input revision invalidates the earlier run.
 
 The manual-entry section prepares up to three rows at a time using the same
-validation and exact source review. Unused rows have a blank row ID.
+validation and exact source review. Leave unused rows empty. Any row with
+worked or covered minutes, including zero, needs its own row ID.
 
 The worksheet reader reads every row. It refuses the entire upload beyond 10,000
 data rows, beyond 101 columns, for multiple worksheets or for formulas. Export
@@ -32,6 +37,9 @@ are skipped while the original worksheet row numbers remain in the differences.
 | coveredMinutes | Actual assessment minutes, retained separately from worked minutes. |
 | sourceRef | Stable source item reference; keep it on corrections. |
 
+Enter worked and covered time as numeric minutes. A new assessment row needs
+an explicit covered minute count. Replace clock-formatted numbers, worksheet
+errors and true/false values with confirmed minutes before importing.
 A blank cell preserves the previous value. Zero replaces it with zero. Rows absent
 from a correction remain retained. Use an explicit zero to remove their amount.
 A changed worker, earning code or source reference requires a new source identity
