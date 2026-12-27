@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2
+
+- Correcting a week of hours now names the sheet row and cell behind each change before anything is saved. Repeated IDs, clock-formatted times and missing minutes are refused with the place to fix, and blank rows no longer shift or drop later entries. Saved minutes can be checked and corrected one row at a time. The website says that Envelope is in development and what does not work yet.
+- Keep rer 0.2.143 and your settings. No migrations.
+- To go back, serve v0.1.1 again on the same data, settings and encryption key. Drafts, minutes and history stay. The sheet row numbers and the detailed refusals go away until you return.
+
 ## 0.1.1
 
 - Open the demo on Alder & Finch Millwork’s company records, with sample people, work locations and payroll preparation.

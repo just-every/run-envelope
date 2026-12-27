@@ -1,8 +1,8 @@
 {
-  "version": "0.1.1",
-  "publicReleaseNotes": "The Envelope demo opens on Alder & Finch Millwork, with sample people, locations, payroll preparation, accounting and casework. New installations start with an empty company register.",
-  "previousVersion": "0.1.0",
+  "version": "0.1.2",
+  "publicReleaseNotes": "Correcting a week of hours now names the sheet row and cell behind each change before anything is saved. Repeated IDs, clock-formatted times and missing minutes are refused with the place to fix, and blank rows no longer shift or drop later entries. Saved minutes can be checked and corrected one row at a time. The website says that Envelope is in development and what does not work yet.",
+  "previousVersion": "0.1.1",
   "migrations": [],
   "breaking": false,
-  "agentUpdateInstructions": "Install the pinned dependencies and use the native rer commands. Keep the original payroll record encryption key for backup recovery. Review CONTRACT.md and ACCEPTANCE.md for implemented behavior before using payroll workflows."
+  "agentUpdateInstructions": "Back up the installation and keep the original payroll record encryption key. Keep rer 0.2.143. No migrations. Upload a test sheet with one repeated ID and one clock-formatted time, check that both are refused with their cells, then correct one row and compare the preview with the source. Review CONTRACT.md and ACCEPTANCE.md before using payroll workflows. To go back, serve v0.1.1 again on the same data, settings and encryption key. Drafts, minutes and history stay. The sheet row numbers and the detailed refusals go away until you return."
 }
