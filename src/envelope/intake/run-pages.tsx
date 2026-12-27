@@ -25,6 +25,8 @@ type Preview = Awaited<ReturnType<RunIntake['preview']>>
 type PreviewCell = Preview['cells'][number]
 const timeRow = (row: Pick<IntakeLine, 'code'>) =>
   row.code === 'regular' || row.code.endsWith('assessment-hours')
+const timeRowsByDay = (entries: IntakeLine[]) =>
+  entries.filter(timeRow).sort((a, b) => a.day.localeCompare(b.day))
 
 function changeReason(cell?: PreviewCell) {
   if (!cell) return 'omitted, kept the saved value'
@@ -42,7 +44,7 @@ function Minutes({
   cells?: Preview['cells']
   previous?: IntakeLine[]
 }) {
-  const times = entries.filter(timeRow).sort((a, b) => a.day.localeCompare(b.day))
+  const times = timeRowsByDay(entries)
   if (!times.length) return null
   const changes = new Map(cells?.filter((c) => c.field === 'minutes').map((c) => [c.sourceId, c]))
   const prior = new Map(previous?.map((row) => [row.sourceId, row.minutes]))
@@ -412,8 +414,11 @@ export function runIntakePage(
                   <span>Source row to correct</span>
                   <select name="row0.sourceId" defaultValue="" required>
                     <option value="">Choose a saved entry</option>
-                    {row.data.rows.filter(timeRow).map((r) => (
-                      <option key={r.sourceId} value={r.sourceId}>{r.sourceId} · {r.minutes} min · {r.day}</option>
+                    {timeRowsByDay(row.data.rows).map((r) => (
+                      <option key={r.sourceId} value={r.sourceId}>
+                        {r.sourceRow ? `Row ${r.sourceRow} · ` : ''}
+                        {r.sourceId} · {r.minutes} min · {r.day}
+                      </option>
                     ))}
                   </select>
                 </label>
