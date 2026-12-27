@@ -396,33 +396,34 @@ export function runIntakePage(
               · entered by {row.data.editorName}
             </p>
             {timeDrafts.has(row) && (
-              <details>
-                <summary>Check saved minutes for {row.id} · v{row.version}</summary>
-                <Minutes
-                  entries={row.data.rows}
-                  people={people}
-                  previous={rows.find((r) => r.id === row.id && r.version === row.version - 1)?.data.rows}
-                />
-                <form className="field" method="post" action={base + '/preview'}>
-                  <Hidden name="id" value={row.id} />
-                  <Hidden name="version" value={row.version} />
-                  <Hidden name="namespace" value={row.data.namespace} />
-                  <label className="field">
-                    <span>Source row to correct</span>
-                    <select name="row0.sourceId" defaultValue="" required>
-                      <option value="">Choose a saved entry</option>
-                      {row.data.rows.filter(timeRow).map((r) => (
-                        <option key={r.sourceId} value={r.sourceId}>{r.sourceId} · {r.day} · {r.minutes} minutes</option>
-                      ))}
-                    </select>
-                  </label>
-                  <label className="field">
-                    <span>Replacement minutes</span>
-                    <input name="row0.minutes" inputMode="decimal" required />
-                  </label>
-                  <Submit>Preview minutes correction</Submit>
-                </form>
-              </details>
+              <form className="field" method="post" action={base + '/preview'}>
+                <details>
+                  <summary>Check saved minutes for {row.id} · v{row.version}</summary>
+                  <Minutes
+                    entries={row.data.rows}
+                    people={people}
+                    previous={rows.find((r) => r.id === row.id && r.version === row.version - 1)?.data.rows}
+                  />
+                </details>
+                <Hidden name="id" value={row.id} />
+                <Hidden name="version" value={row.version} />
+                <Hidden name="namespace" value={row.data.namespace} />
+                <label className="field">
+                  <span>Source row to correct</span>
+                  <select name="row0.sourceId" defaultValue="" required>
+                    <option value="">Choose a saved entry</option>
+                    {row.data.rows.filter(timeRow).map((r) => (
+                      <option key={r.sourceId} value={r.sourceId}>{r.sourceId} · {r.minutes} min · {r.day}</option>
+                    ))}
+                  </select>
+                </label>
+                <label className="field">
+                  <span>Replacement minutes</span>
+                  <input name="row0.minutes" inputMode="decimal" required />
+                </label>
+                <p>Enter the new total for this row, even if it’s 0. Previewing doesn’t save changes.</p>
+                <Submit>Preview minutes correction</Submit>
+              </form>
             )}
             {!row.approvedBy && !row.withdrawnBy && row.sourcesCurrent && (
               <p>
